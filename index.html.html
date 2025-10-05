@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zero Lifestyle — Men's Footwear</title>
+  <meta name="description" content="Zero Lifestyle — Sneakers, Loafers, Leather & Sports Shoes for men." />
+  <style>
+    :root{--accent:#222831;--muted:#8a8f98;--accent-2:#00adb5;--bg:#f6f7fb}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;font-size:20px;letter-spacing:0.6px}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:18px;font-weight:600}
+    .hero{display:flex;gap:24px;align-items:center;padding:40px 0}
+    .hero-left{flex:1}
+    .hero h1{margin:0;font-size:36px;line-height:1.02}
+    .hero p{color:#e6eef0;margin-top:12px}
+    .cta{margin-top:18px}
+    .btn{background:#fff;color:var(--accent);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+    .searchbar{margin-top:12px}
+    .searchbar input{padding:10px;border-radius:8px;border:0;width:100%;max-width:420px}
+    main{padding:28px 0}
+    .grid{display:grid;gap:18px}
+    .two-col{grid-template-columns:1fr 360px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);display:flex;flex-direction:column}
+    .img-placeholder{height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eceff6,#f9fbff);margin-bottom:12px}
+    .prod-name{font-weight:700;margin-bottom:6px}
+    .price{color:var(--accent-2);font-weight:800}
+    .tag{font-size:12px;color:var(--muted);margin-bottom:8px}
+    .card .actions{margin-top:auto;display:flex;gap:8px}
+    .btn-ghost{border:1px solid #e7eef0;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--accent);font-weight:700}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+    .gallery .gitem{height:120px;border-radius:10px;background:linear-gradient(135deg,#fff,#f2f6fa);display:flex;align-items:center;justify-content:center;font-weight:700}
+    footer{padding:24px 0;color:var(--muted);font-size:14px}
+    .topbar{display:flex;gap:12px;align-items:center}
+    .about{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e7eef0;margin-bottom:10px}
+    form button{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:0;font-weight:700}
+    @media (max-width:920px){.two-col{grid-template-columns:1fr}.hero{flex-direction:column}.hero h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Zero <span style="color:var(--accent-2)">Lifestyle</span></div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Step into style with <span style="color:var(--accent-2)">Zero Lifestyle</span></h1>
+        <p>Your destination for modern men's footwear — Sneakers, Loafers, Leather & Sports shoes.</p>
+        <div class="cta">
+          <a class="btn" href="#shop">Shop Now</a>
+        </div>
+        <div class="searchbar">
+          <input id="q" placeholder="Search shoes, e.g. 'sneakers'" oninput="filterProducts()" />
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" style="margin-top:28px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h2 style="margin:0">Shop</h2>
+        <div style="color:var(--muted)">Showing <span id="count">5</span> products</div>
+      </div>
+      <div class="cards" id="products">
+        <article class="card" data-title="Street Runner" data-category="sneakers">
+          <div class="img-placeholder">Sneakers</div>
+          <div class="tag">Sneakers</div>
+          <div class="prod-name">Street Runner</div>
+          <div class="price">$49</div>
+          <div class="actions">
+            <a class="btn-ghost" href="#" onclick="openQuick(event,this)">Quick view</a>
+            <a class="btn" href="#contact" onclick="prefillOrder('Street Runner')">Order</a>
+          </div>
+        </article>
+        <article class="card" data-title="Classic Loafer" data-category="loafers">
+          <div class="img-placeholder">Loafers</div>
+          <div class="tag">Loafers</div>
+          <div class="prod-name">Classic Loafer</div>
+          <div class="price">$69</div>
+          <div class="actions">
+            <a class="btn-ghost" href="#" onclick="openQuick(event,this)">Quick view</a>
+            <a class="btn" href="#contact" onclick="prefillOrder('Classic Loafer')">Order</a>
+          </div>
+        </article>
+        <article class="card" data-title="Urban Leather" data-category="leather">
+          <div class="img-placeholder">Leather</div>
+          <div class="tag">Leather</div>
+          <div class="prod-name">Urban Leather</div>
+          <div class="price">$89</div>
+          <div class="actions">
+            <a class="btn-ghost" href="#" onclick="openQuick(event,this)">Quick view</a>
+            <a class="btn" href="#contact" onclick="prefillOrder('Urban Leather')">Order</a>
+          </div>
+        </article>
+        <article class="card" data-title="Comfy Walker" data-category="casual">
+          <div class="img-placeholder">Casual</div>
+          <div class="tag">Casual</div>
+          <div class="prod-name">Comfy Walker</div>
+          <div class="price">$39</div>
+          <div class="actions">
+            <a class="btn-ghost" href="#" onclick="openQuick(event,this)">Quick view</a>
+            <a class="btn" href="#contact" onclick="prefillOrder('Comfy Walker')">Order</a>
+          </div>
+        </article>
+        <article class="card" data-title="Pro Athlete" data-category="sports">
+          <div class="img-placeholder">Sports</div>
+          <div class="tag">Sports</div>
+          <div class="prod-name">Pro Athlete</div>
+          <div class="price">$59</div>
+          <div class="actions">
+            <a class="btn-ghost" href="#" onclick="openQuick(event,this)">Quick view</a>
+            <a class="btn" href="#contact" onclick="prefillOrder('Pro Athlete')">Order</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" style="margin-top:28px">
+      <h2>Gallery</h2>
+      <div class="gallery" style="margin-top:10px">
+        <div class="gitem">Sneakers</div>
+        <div class="gitem">Loafers</div>
+        <div class="gitem">Leather</div>
+        <div class="gitem">Casual</div>
+        <div class="gitem">Sports</div>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <h2>About Us</h2>
+      <div class="about" style="margin-top:10px">
+        <p><strong>Zero Lifestyle</strong> is a men's footwear brand focused on style, comfort and durable quality. We curate sneakers, loafers, leather footwear and sports shoes — designed for everyday urban life. Our mission: <em>Easy shopping, honest prices, fast delivery.</em></p>
+        <ul>
+          <li>Premium materials & comfortable fit</li>
+          <li>30-day exchange policy</li>
+          <li>Cash on Delivery & Online Payment supported</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact / Order</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:10px">
+        <div>
+          <form id="contactForm" onsubmit="return submitForm(event)">
+            <input id="name" placeholder="Your name" required />
+            <input id="phone" placeholder="Phone (WhatsApp preferred)" required />
+            <input id="product" placeholder="Product (optional)" />
+            <textarea id="message" rows="4" placeholder="Message (address, size, color)..."></textarea>
+            <button type="submit">Send Order / Message</button>
+          </form>
+        </div>
+        <aside>
+          <div class="about" style="padding:14px">
+            <div style="font-weight:800;margin-bottom:8px">Quick Contact</div>
+            <div style="margin-bottom:6px">Phone: +8801912345678</div>
+            <div style="margin-bottom:6px">Email: contact@zerolifestyle.com</div>
+            <div style="margin-bottom:6px">WhatsApp: <a href="https://wa.me/8801912345678" target="_blank">Message us</a></div>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">We normally reply within a few hours during business time.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="font-weight:800">Zero Lifestyle</div>
+        <div style="color:var(--muted)">© <span id="year"></span> Zero Lifestyle. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const products = Array.from(document.querySelectorAll('#products .card'));
+    function filterProducts(){
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      let shown = 0;
+      products.forEach(p=>{
+        const title = p.dataset.title.toLowerCase();
+        const cat = p.dataset.category.toLowerCase();
+        const match = q === '' || title.includes(q) || cat.includes(q);
+        p.style.display = match ? 'flex' : 'none';
+        if(match) shown++;
+      });
+      document.getElementById('count').textContent = shown;
+    }
+    filterProducts();
+
+    function openQuick(e,el){
+      e.preventDefault();
+      const card = el.closest('.card');
+      const title = card.dataset.title;
+      const cat = card.dataset.category;
+      const price = card.querySelector('.price').textContent;
+      alert(title + ' — ' + price + '\nCategory: ' + cat);
+    }
+
+    function prefillOrder(product){
+      document.getElementById('product').value = product;
+      document.getElementById('name').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const product = document.getElementById('product').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !phone){alert('Please enter name and phone');return false}
+      const text = encodeURIComponent('Order from Zero Lifestyle\nName: '+name+'\nPhone: '+phone+'\nProduct: '+product+'\nMessage: '+message);
+      const wa = 'https://wa.me/8801912345678?text='+text;
+      window.open(wa,'_blank');
+      alert('Opening WhatsApp to send your order.');
+      return false;
+    }
+  </script>
+</body>
+</html>
